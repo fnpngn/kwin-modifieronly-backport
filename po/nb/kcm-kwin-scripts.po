@@ -1,5 +1,3 @@
-# Translation of kcm-kwin-scripts to Norwegian Bokmål
-#
 # Bjørn Steensrud <bjornst@skogkatt.homelinux.org>, 2012, 2013.
 msgid ""
 msgstr ""

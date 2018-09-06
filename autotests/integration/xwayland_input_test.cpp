@@ -139,10 +139,6 @@ void XWaylandInputTest::testPointerEnterLeave()
         QSKIP("XWayland 1.18 required");
     }
     X11EventReaderHelper eventReader(c.data());
-    QSignalSpy enteredSpy(&eventReader, &X11EventReaderHelper::entered);
-    QVERIFY(enteredSpy.isValid());
-    QSignalSpy leftSpy(&eventReader, &X11EventReaderHelper::left);
-    QVERIFY(leftSpy.isValid());
     // atom for the screenedge show hide functionality
     Xcb::Atom atom(QByteArrayLiteral("_KDE_NET_WM_SCREEN_EDGE_SHOW"), false, c.data());
 
@@ -171,6 +167,14 @@ void XWaylandInputTest::testPointerEnterLeave()
     QSignalSpy windowCreatedSpy(workspace(), &Workspace::clientAdded);
     QVERIFY(windowCreatedSpy.isValid());
     QVERIFY(windowCreatedSpy.wait());
+
+    // Running the tests in a container with xvfb the entered spy gets filled on
+    // windowCreatedSpy.wait.
+    QSignalSpy enteredSpy(&eventReader, &X11EventReaderHelper::entered);
+    QVERIFY(enteredSpy.isValid());
+    QSignalSpy leftSpy(&eventReader, &X11EventReaderHelper::left);
+    QVERIFY(leftSpy.isValid());
+
     Client *client = windowCreatedSpy.last().first().value<Client*>();
     QVERIFY(client);
     QVERIFY(client->isDecorated());

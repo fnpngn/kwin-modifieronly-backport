@@ -57,8 +57,8 @@ void XWaylandInputTest::initTestCase()
     QSignalSpy workspaceCreatedSpy(kwinApp(), &Application::workspaceCreated);
     QVERIFY(workspaceCreatedSpy.isValid());
     kwinApp()->platform()->setInitialWindowSize(QSize(1280, 1024));
-    QMetaObject::invokeMethod(kwinApp()->platform(), "setVirtualOutputs", Qt::DirectConnection, Q_ARG(int, 2));
     QVERIFY(waylandServer()->init(s_socketName.toLocal8Bit()));
+    QMetaObject::invokeMethod(kwinApp()->platform(), "setVirtualOutputs", Qt::DirectConnection, Q_ARG(int, 2));
 
     kwinApp()->start();
     QVERIFY(workspaceCreatedSpy.wait());
@@ -139,11 +139,15 @@ void XWaylandInputTest::testPointerEnterLeave()
         QSKIP("XWayland 1.18 required");
     }
     X11EventReaderHelper eventReader(c.data());
+    QSignalSpy enteredSpy(&eventReader, &X11EventReaderHelper::entered);
+    QVERIFY(enteredSpy.isValid());
+    QSignalSpy leftSpy(&eventReader, &X11EventReaderHelper::left);
+    QVERIFY(leftSpy.isValid());
     // atom for the screenedge show hide functionality
     Xcb::Atom atom(QByteArrayLiteral("_KDE_NET_WM_SCREEN_EDGE_SHOW"), false, c.data());
 
     xcb_window_t w = xcb_generate_id(c.data());
-    const QRect windowGeometry = QRect(0, 0, 10, 20);
+    const QRect windowGeometry = QRect(0, 0, 100, 200);
     const uint32_t values[] = {
         XCB_EVENT_MASK_ENTER_WINDOW |
         XCB_EVENT_MASK_LEAVE_WINDOW
@@ -167,14 +171,6 @@ void XWaylandInputTest::testPointerEnterLeave()
     QSignalSpy windowCreatedSpy(workspace(), &Workspace::clientAdded);
     QVERIFY(windowCreatedSpy.isValid());
     QVERIFY(windowCreatedSpy.wait());
-
-    // Running the tests in a container with xvfb the entered spy gets filled on
-    // windowCreatedSpy.wait.
-    QSignalSpy enteredSpy(&eventReader, &X11EventReaderHelper::entered);
-    QVERIFY(enteredSpy.isValid());
-    QSignalSpy leftSpy(&eventReader, &X11EventReaderHelper::left);
-    QVERIFY(leftSpy.isValid());
-
     Client *client = windowCreatedSpy.last().first().value<Client*>();
     QVERIFY(client);
     QVERIFY(client->isDecorated());

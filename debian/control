@@ -1,13 +1,15 @@
 Source: kwin
 Section: kde
 Priority: optional
-Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
+Maintainer: Kubuntu Developers <kubuntu-devel@lists.ubuntu.com>
+XSBC-Original-Maintainer: Debian Qt/KDE Maintainers <debian-qt-kde@lists.debian.org>
 Uploaders: Aurélien COUDERC <coucouf@debian.org>,
            Patrick Franz <deltaone@debian.org>,
 Build-Depends: breeze-dev (>= 4:5.27.10~),
                cmake (>= 3.16~),
                debhelper-compat (= 13),
                dh-sequence-kf5,
+               dh-sequence-pkgkde-symbolshelper,
                dh-sequence-python3,
                extra-cmake-modules (>= 5.102.0~),
                gettext,
@@ -90,11 +92,11 @@ Build-Depends: breeze-dev (>= 4:5.27.10~),
                qttools5-dev (>= 5.15.2~),
                qtwayland5-dev-tools,
                wayland-protocols (>= 1.31~),
-               xwayland (>= 2:22.1.7-1~),
+               xwayland,
 Standards-Version: 4.6.2
 Homepage: https://projects.kde.org/projects/kde/workspace/kwin
-Vcs-Browser: https://salsa.debian.org/qt-kde-team/kde/kwin
-Vcs-Git: https://salsa.debian.org/qt-kde-team/kde/kwin.git
+Vcs-Browser: https://code.launchpad.net/~kubuntu-packagers/kubuntu-packaging/+git/kwin
+Vcs-Git: https://git.launchpad.net/~kubuntu-packagers/kubuntu-packaging/+git/kwin
 Rules-Requires-Root: no
 
 Package: kwin-common
@@ -102,12 +104,17 @@ Architecture: any
 Depends: hwdata,
          kwin-data (= ${source:Version}),
          libkf5globalaccel-bin,
+         qml-module-org-kde-kcmutils,
+         qml-module-org-kde-kirigami2 (>= 5.54.0~),
+         qml-module-org-kde-kitemmodels,
          qml-module-org-kde-kquickcontrolsaddons,
          qml-module-qtmultimedia,
          ${misc:Depends},
          ${shlibs:Depends},
-Recommends: libqt5multimedia5-plugins, plasma-desktop (>= 4:5.27.10~),
-Suggests: kwin-addons (>= 4:5.27.10~),
+Recommends: libqt5multimedia5-plugins,
+            plasma-desktop (>= 4:5.27.7~),
+            qtvirtualkeyboard-plugin,
+Suggests: kwin-addons (>= 4:5.27.7~),
 Breaks: plasma-workspace (<< 4:5.14), plasma-workspace-dev (<< 4:5.14),
 Description: KDE window manager, common files
  KWin (pronounced as one syllable "kwin") is the window
@@ -190,7 +197,52 @@ Description: KDE window manager, wayland version, PREVIEW release
  This package provides the wayland version, which is still a work in progress
  project, and is available as a PREVIEW release. Don't expect the same
  stability as with the x11 version.
-Breaks: plasma-workspace-wayland (<< 4:5.14),
+Breaks: plasma-workspace-wayland (<< 4:5.14)
+
+Package: kwin-wayland-backend-drm
+Architecture: any
+Depends: ${misc:Depends}
+Provides: kwin-wayland-backend
+Priority: optional
+Section: oldlibs
+Description: transitional package
+ This is a dummy package which can be removed.
+
+Package: kwin-wayland-backend-fbdev
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Provides: kwin-wayland-backend
+Priority: optional
+Section: oldlibs
+Description: transitional package
+ This is a dummy package which can be removed.
+
+Package: kwin-wayland-backend-virtual
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Provides: kwin-wayland-backend
+Priority: optional
+Section: oldlibs
+Description: transitional package
+ This is a dummy package which can be removed.
+
+Package: kwin-wayland-backend-wayland
+Architecture: any
+Depends: ${misc:Depends}
+Provides: kwin-wayland-backend
+Priority: optional
+Section: oldlibs
+Description: transitional package
+ This is a dummy package which can be removed.
+
+Package: kwin-wayland-backend-x11
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Provides: kwin-wayland-backend
+Priority: optional
+Section: oldlibs
+Description: transitional package
+ This is a dummy package which can be removed.
 
 Package: kwin-x11
 Architecture: any
@@ -211,9 +263,9 @@ Description: KDE window manager, X11 version
 Package: libkwineffects14
 Section: libs
 Architecture: any
-Depends: ${misc:Depends}, ${shlibs:Depends},
-Breaks: libkwin4-effect-builtins1, libkwineffects13,
-Replaces: libkwineffects13,
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Breaks: libkwin4-effect-builtins1, libkwineffects12, libkwineffects13
+Replaces: libkwin4-effect-builtins1, libkwineffects12, libkwineffects13
 Description: KDE window manager effects library
  KWin (pronounced as one syllable "kwin") is the window
  manager for the KDE Plasma Desktop. It gives you complete

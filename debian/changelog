@@ -1,3 +1,9 @@
+kwin (4:5.27.10-1ubuntu2) noble; urgency=medium
+
+  * No-change rebuild against libqt5core5t64
+
+ -- Steve Langasek <steve.langasek@ubuntu.com>  Fri, 15 Mar 2024 05:31:02 +0000
+
 kwin (4:5.27.10-1ubuntu1) noble; urgency=low
 
   [ Ubuntu Merge-o-Matic ]

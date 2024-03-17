@@ -1,3 +1,13 @@
+kwin (4:5.27.11-0ubuntu1) noble; urgency=medium
+
+  [ Scarlett Moore ]
+  * New upstream release (5.27.11)
+
+  [ José Manuel Santamaría Lema ]
+  * Replace obsolete pkg-config build depend with pkgconf
+
+ -- Scarlett Moore <sgmoore@debian.org>  Sun, 17 Mar 2024 07:22:29 +0000
+
 kwin (4:5.27.10-1ubuntu2) noble; urgency=medium
 
   * No-change rebuild against libqt5core5t64

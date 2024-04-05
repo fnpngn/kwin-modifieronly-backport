@@ -1,3 +1,9 @@
+kwin (4:5.27.11-0ubuntu3) noble; urgency=medium
+
+  * No-change rebuild against Qt 5.15.13.
+
+ -- Dmitry Shachnev <mitya57@ubuntu.com>  Fri, 05 Apr 2024 15:18:02 +0300
+
 kwin (4:5.27.11-0ubuntu2) noble; urgency=medium
 
   * No-change rebuild for CVE-2024-3094
